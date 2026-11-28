@@ -1,0 +1,8 @@
+{
+  "classifier": "SVM",
+  "k": 16,
+  "inner_best_macro_f1": 0.9986987399770906,
+  "tolerance": 0.01,
+  "inner_splits": 5,
+  "note": "Chosen by the inner-loop procedure on the 640 training samples; the test set was not used."
+}

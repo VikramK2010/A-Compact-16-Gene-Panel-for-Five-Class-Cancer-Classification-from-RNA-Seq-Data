@@ -1,0 +1,6 @@
+,pred_BRCA,pred_COAD,pred_KIRC,pred_LUAD,pred_PRAD
+true_BRCA,240,0,0,0,0
+true_COAD,6,55,0,1,0
+true_KIRC,1,1,114,0,0
+true_LUAD,1,0,0,112,0
+true_PRAD,0,0,0,0,109

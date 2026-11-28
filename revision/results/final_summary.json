@@ -1,0 +1,121 @@
+{
+  "classifier": "SVM",
+  "k": 16,
+  "n_features_removed_by_variance_step_(training_set)": 277,
+  "repeated_cv_runs": 50,
+  "repeated_cv_macro_f1_mean": 0.9940215950807851,
+  "repeated_cv_macro_f1_sd": 0.007323462575863266,
+  "jaccard_mean": 0.7780755851212665,
+  "jaccard_sd": 0.08953966727090899,
+  "jaccard_min": 0.5238095238095238,
+  "jaccard_max": 1.0,
+  "n_jaccard_pairs": 1225,
+  "n_panel_genes_with_freq_>=_threshold": 13,
+  "stability_threshold": 0.8,
+  "panel_genes_below_threshold": [
+    "gene_3737",
+    "gene_16169",
+    "gene_450"
+  ],
+  "panel_frequencies_below_threshold": [
+    0.76,
+    0.58,
+    0.4
+  ],
+  "gene_mapping_validated": true,
+  "test_n": 161,
+  "test_n_errors": 3,
+  "test_accuracy": 0.9813664596273292,
+  "test_macro_f1": 0.9715363881401616,
+  "test_macro_f1_bootstrap_95ci": [
+    0.9340320366132723,
+    1.0
+  ],
+  "test_accuracy_bootstrap_95ci": [
+    0.9565217391304348,
+    1.0
+  ],
+  "n_bootstrap": 2000,
+  "panel": [
+    {
+      "rank": 1,
+      "uci_name": "gene_9175",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 2,
+      "uci_name": "gene_9176",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 3,
+      "uci_name": "gene_220",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 4,
+      "uci_name": "gene_219",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 5,
+      "uci_name": "gene_15895",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 6,
+      "uci_name": "gene_14114",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 7,
+      "uci_name": "gene_18135",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 8,
+      "uci_name": "gene_15898",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 9,
+      "uci_name": "gene_13818",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 10,
+      "uci_name": "gene_3439",
+      "selection_frequency": 1.0
+    },
+    {
+      "rank": 11,
+      "uci_name": "gene_7421",
+      "selection_frequency": 0.98
+    },
+    {
+      "rank": 12,
+      "uci_name": "gene_6733",
+      "selection_frequency": 0.9
+    },
+    {
+      "rank": 13,
+      "uci_name": "gene_7964",
+      "selection_frequency": 0.94
+    },
+    {
+      "rank": 14,
+      "uci_name": "gene_3737",
+      "selection_frequency": 0.76
+    },
+    {
+      "rank": 15,
+      "uci_name": "gene_16169",
+      "selection_frequency": 0.58
+    },
+    {
+      "rank": 16,
+      "uci_name": "gene_450",
+      "selection_frequency": 0.4
+    }
+  ]
+}

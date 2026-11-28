@@ -1,0 +1,50 @@
+{
+  "n_samples": 801,
+  "n_features": 20531,
+  "gene_columns_in_order_gene_0_to_gene_N": true,
+  "n_missing_values": 0,
+  "n_negative_values": 0,
+  "min": 0.0,
+  "max": 20.7788287118,
+  "mean": 6.443322266573218,
+  "median": 7.60958507388,
+  "fraction_exact_zeros": 0.1421755512248431,
+  "fraction_integer_valued": 0.1422348385690747,
+  "per_gene_mean_quantiles_5_50_95": [
+    0.04910134975406803,
+    7.515841048087345,
+    11.447146410206367
+  ],
+  "per_sample_mean_quantiles_5_50_95": [
+    6.163371858798472,
+    6.4594169954751335,
+    6.673803888778897
+  ],
+  "n_constant_in_all_801_samples": 267,
+  "n_constant_in_training_640_only": 277,
+  "constant_in_train_but_not_in_all": 10,
+  "constant_in_all_but_not_in_train": 0,
+  "class_counts_all": {
+    "BRCA": 300,
+    "COAD": 78,
+    "KIRC": 146,
+    "LUAD": 141,
+    "PRAD": 136
+  },
+  "class_counts_train": {
+    "BRCA": 240,
+    "COAD": 62,
+    "KIRC": 116,
+    "LUAD": 113,
+    "PRAD": 109
+  },
+  "class_counts_test": {
+    "BRCA": 60,
+    "COAD": 16,
+    "KIRC": 30,
+    "LUAD": 28,
+    "PRAD": 27
+  },
+  "n_train": 640,
+  "n_test": 161
+}

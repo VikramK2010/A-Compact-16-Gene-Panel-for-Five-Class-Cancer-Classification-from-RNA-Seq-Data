@@ -1,1 +1,4 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
+
+# Revision outputs: keep small result tables as plain text (not Git LFS)
+revision/**/*.csv !filter !diff !merge text
