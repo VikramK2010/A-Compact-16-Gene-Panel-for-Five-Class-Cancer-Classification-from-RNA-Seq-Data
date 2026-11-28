@@ -12,8 +12,14 @@ cd revision
 python 01_data_audit.py                        # ~10 s    comments 1, 3
 python 02_reproduce_and_compare.py             # ~1 min   comment 1 (before/after)
 python 03_nested_cv.py                         # ~10 min  comment 2 (2 CPU cores)
-python 04_final_evaluation.py --run-test-set   # ~1 min   comments 4, 5, recommended items
+python 04_final_evaluation.py --run-test-set   # ~1 min   comment 4, recommended items
+
+# external validation (comment 5) - needs data the student downloads first:
+python 05_extract_gdc_panel_genes.py --gdc-dir /path/to/gdc_downloads
+python 06_external_validation.py --input external/external_16genes.csv --units tpm
 ```
+
+See `EXTERNAL_VALIDATION_GUIDE.md` for the download steps.
 
 Run them in order. **Step 4 uses the held-out test set, once.** It refuses to run
 without `--run-test-set` and refuses a second run (it writes
@@ -29,12 +35,12 @@ In Google Colab: `!git lfs pull` after cloning, then `!python 03_nested_cv.py` e
 | Major 3 - normalization / missing values / batch | Numbers for the Methods paragraph (missing values, value range, zero fraction). | `01_data_audit.py`, `results/data_audit.json` |
 | Major 4 - unstable genes in the panel | Stability table, stable-core vs full-panel comparison. | `04_*`, `results/final_panel_table.csv`, `results/panel_comparison_core_vs_full.csv` |
 | Major 6 - preprocessing order | One order everywhere: VarianceThreshold -> SelectKBest (ANOVA) -> StandardScaler -> classifier. | `pipeline_lib.make_pipeline` |
+| Major 5 - only one dataset | Scripts to extract the 16 genes from an independent cohort (CPTAC via GDC) and apply the finished model unchanged. **Code is ready; the external data has not been downloaded or run yet.** | `05_*`, `06_*`, `EXTERNAL_VALIDATION_GUIDE.md` |
 | Recommended - CIs | 2,000-sample bootstrap 95% CI on the test set; t-interval across outer folds for nested CV. | `results/final_summary.json` |
 | Recommended - mapping data | UCI feature -> column index -> original gene id -> symbol -> Entrez ID. | `supplementary/gene_mapping_selected_genes.csv` |
 | Recommended - COAD error analysis | Misclassified samples with panel-gene z-scores, class-mean z-scores, pooled out-of-fold confusion matrix. | `results/test_misclassified_samples.csv`, `results/panel_gene_class_mean_zscores.csv`, `results/nested_cv_pooled_*` |
 
-Comments 5 (external dataset) and 7 (literature review) are not covered by these
-scripts. Comment 5 needs an independent cohort and has not been done yet.
+Comment 7 (literature review) is a writing task and is not covered by these scripts.
 
 ## Design notes
 
