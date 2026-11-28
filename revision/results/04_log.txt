@@ -1,0 +1,73 @@
+Final procedure chosen on the training set: classifier=SVM, k=16
+Stability runs done: 50 in 19s
+
+=== FINAL PANEL ===
+  rank   uci_name  column_index  anova_f_score  anova_p_value  selection_frequency_repeated_cv  meets_stability_threshold       gene_id  symbol  entrez_id
+    1  gene_9175          9175      3836.2527            0.0                             1.00                       True     KLK2|3817    KLK2       3817
+    2  gene_9176          9176      2978.3691            0.0                             1.00                       True      KLK3|354    KLK3        354
+    3   gene_220           220      2704.4451            0.0                             1.00                       True ACSM2B|348158  ACSM2B     348158
+    4   gene_219           219      2677.5867            0.0                             1.00                       True ACSM2A|123876  ACSM2A     123876
+    5 gene_15895         15895      2652.6778            0.0                             1.00                       True  SFTA3|253970   SFTA3     253970
+    6 gene_14114         14114      2356.7398            0.0                             1.00                       True  PRODH2|58510  PRODH2      58510
+    7 gene_18135         18135      2151.0569            0.0                             1.00                       True  TMEFF2|23671  TMEFF2      23671
+    8 gene_15898         15898      1945.8379            0.0                             1.00                       True    SFTPB|6439   SFTPB       6439
+    9 gene_13818         13818      1944.1128            0.0                             1.00                       True   POU3F3|5455  POU3F3       5455
+   10  gene_3439          3439      1870.9365            0.0                             1.00                       True    CDH16|1014   CDH16       1014
+   11  gene_7421          7421      1814.5052            0.0                             0.98                       True   GRHL2|79977   GRHL2      79977
+   12  gene_6733          6733      1737.5775            0.0                             0.90                       True     FXYD2|486   FXYD2        486
+   13  gene_7964          7964      1713.8265            0.0                             0.94                       True    HNF1B|6928   HNF1B       6928
+   14  gene_3737          3737      1639.7527            0.0                             0.76                      False   CHRNA2|1135  CHRNA2       1135
+   15 gene_16169         16169      1627.4636            0.0                             0.58                      False  SLC22A2|6582 SLC22A2       6582
+   16   gene_450           450      1557.1415            0.0                             0.40                      False   AGXT2|64902   AGXT2      64902
+
+=== PANEL vs STABLE CORE (repeated CV; test = secondary) ===
+  k  repeated_cv_macro_f1_mean  repeated_cv_macro_f1_sd  repeated_cv_accuracy_mean  f1_BRCA  f1_COAD  f1_KIRC  f1_LUAD  f1_PRAD  test_macro_f1_secondary  test_accuracy_secondary
+13                     0.9694                   0.0336                     0.9788   0.9775   0.8871   0.9978   0.9848      1.0                   0.9715                   0.9814
+16                     0.9940                   0.0073                     0.9953   0.9977   0.9867   0.9987   0.9870      1.0                   0.9715                   0.9814
+
+=== TEST SET ===
+ class  precision  recall    f1  support  f1_95ci_low  f1_95ci_high
+ BRCA      1.000   1.000 1.000       60        1.000           1.0
+ COAD      0.842   1.000 0.914       16        0.788           1.0
+ KIRC      1.000   1.000 1.000       30        1.000           1.0
+ LUAD      1.000   0.893 0.943       28        0.864           1.0
+ PRAD      1.000   1.000 1.000       27        1.000           1.0
+{
+  "classifier": "SVM",
+  "k": 16,
+  "n_features_removed_by_variance_step_(training_set)": 277,
+  "repeated_cv_runs": 50,
+  "repeated_cv_macro_f1_mean": 0.9940215950807851,
+  "repeated_cv_macro_f1_sd": 0.007323462575863266,
+  "jaccard_mean": 0.7780755851212665,
+  "jaccard_sd": 0.08953966727090899,
+  "jaccard_min": 0.5238095238095238,
+  "jaccard_max": 1.0,
+  "n_jaccard_pairs": 1225,
+  "n_panel_genes_with_freq_>=_threshold": 13,
+  "stability_threshold": 0.8,
+  "panel_genes_below_threshold": [
+    "gene_3737",
+    "gene_16169",
+    "gene_450"
+  ],
+  "panel_frequencies_below_threshold": [
+    0.76,
+    0.58,
+    0.4
+  ],
+  "gene_mapping_validated": true,
+  "test_n": 161,
+  "test_n_errors": 3,
+  "test_accuracy": 0.9813664596273292,
+  "test_macro_f1": 0.9715363881401616,
+  "test_macro_f1_bootstrap_95ci": [
+    0.9340320366132723,
+    1.0
+  ],
+  "test_accuracy_bootstrap_95ci": [
+    0.9565217391304348,
+    1.0
+  ],
+  "n_bootstrap": 2000
+}

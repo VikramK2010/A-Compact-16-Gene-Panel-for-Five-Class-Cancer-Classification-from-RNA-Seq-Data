@@ -1,0 +1,70 @@
+Fast-path check passed: identical genes and predictions to sklearn Pipeline.
+outer fold 1: chose SVM, k=11 (inner best 1.0000) -> outer Macro F1 0.9748   [91s]
+outer fold 2: chose SVM, k=17 (inner best 0.9984) -> outer Macro F1 1.0000   [185s]
+outer fold 3: chose LR, k=16 (inner best 0.9984) -> outer Macro F1 1.0000   [280s]
+outer fold 4: chose SVM, k=13 (inner best 1.0000) -> outer Macro F1 1.0000   [378s]
+outer fold 5: chose LR, k=14 (inner best 0.9984) -> outer Macro F1 0.9171   [475s]
+
+Final selection on the whole training set ...
+
+=== NESTED CV SUMMARY ===
+ outer_fold  repeat chosen_classifier  chosen_k  inner_best_macro_f1  outer_macro_f1  outer_accuracy  f1_BRCA  f1_COAD  f1_KIRC  f1_LUAD  f1_PRAD
+          1       1               SVM        11               1.0000          0.9748          0.9766   0.9796   0.9600   0.9778   0.9565      1.0
+          2       1               SVM        17               0.9984          1.0000          1.0000   1.0000   1.0000   1.0000   1.0000      1.0
+          3       1                LR        16               0.9984          1.0000          1.0000   1.0000   1.0000   1.0000   1.0000      1.0
+          4       1               SVM        13               1.0000          1.0000          1.0000   1.0000   1.0000   1.0000   1.0000      1.0
+          5       1                LR        14               0.9984          0.9171          0.9453   0.9412   0.6667   0.9778   1.0000      1.0
+{
+  "n_outer_folds": 5,
+  "outer_repeats": 1,
+  "inner_splits": 5,
+  "tolerance": 0.01,
+  "classifiers": [
+    "LR",
+    "SVM",
+    "RF"
+  ],
+  "nested_macro_f1_mean": 0.9783804907470234,
+  "nested_macro_f1_sd": 0.035942734898993155,
+  "nested_macro_f1_95ci_across_folds": [
+    0.9337516908259615,
+    1.0230092906680852
+  ],
+  "nested_accuracy_mean": 0.984375,
+  "nested_accuracy_sd": 0.024079742199097563,
+  "nested_accuracy_95ci_across_folds": [
+    0.9544760510253526,
+    1.0142739489746473
+  ],
+  "chosen_k_per_outer_fold": [
+    11,
+    17,
+    16,
+    13,
+    14
+  ],
+  "chosen_classifier_per_outer_fold": [
+    "SVM",
+    "SVM",
+    "LR",
+    "SVM",
+    "LR"
+  ],
+  "chosen_k_median": 14.0,
+  "chosen_k_min_max": [
+    11,
+    17
+  ],
+  "chosen_k_equals_16_in_n_folds": 1,
+  "pooled_oof_macro_f1_repeat1": 0.9796529475023041,
+  "final_selection": {
+    "classifier": "SVM",
+    "k": 16,
+    "inner_best_macro_f1": 0.9986987399770906,
+    "tolerance": 0.01,
+    "inner_splits": 5,
+    "note": "Chosen by the inner-loop procedure on the 640 training samples; the test set was not used."
+  }
+}
+
+Total time: 578s
