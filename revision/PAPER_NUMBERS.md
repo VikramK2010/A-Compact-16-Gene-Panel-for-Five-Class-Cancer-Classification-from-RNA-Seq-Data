@@ -83,5 +83,7 @@ The test column is secondary and was not used to choose anything.
 * Table 1 (benchmark of the four classifiers) was not regenerated; the logistic-regression
   full-feature value was reproduced (0.9954). Re-run the old notebook cell if the table
   must be refreshed with the same seed.
-* Comment 5 (external dataset), comment 7 (25-30 references), manuscript formatting,
+* Comment 5: scripts are ready (`05_*`, `06_*`); the external cohort still has to be
+  downloaded and the results added here.
+* Comment 7 (25-30 references), manuscript formatting,
   abstract length (277 words; limit 250) and in-text citation style are paper edits.
