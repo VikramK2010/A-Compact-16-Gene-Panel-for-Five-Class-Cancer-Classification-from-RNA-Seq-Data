@@ -87,3 +87,19 @@ The test column is secondary and was not used to choose anything.
   downloaded and the results added here.
 * Comment 7 (25-30 references), manuscript formatting,
   abstract length (277 words; limit 250) and in-text citation style are paper edits.
+
+## Table 1 - model comparison, all genes (`results/table1_model_comparison_all_genes.csv`)
+
+Regenerated with the zero-variance filter inside each CV fold (`07_table1_model_comparison.py`,
+training set only). **Values are identical to the submitted Table 1** (as expected, see
+comment 1), so the numbers do not change; only the method description does.
+
+| Model | CV accuracy | CV Macro F1 |
+|---|---|---|
+| Dummy classifier | 0.3750 +/- 0.0000 | 0.1091 +/- 0.0000 |
+| Logistic regression | 0.9953 +/- 0.0062 | 0.9954 +/- 0.0065 |
+| Linear SVM | 1.0000 +/- 0.0000 | 1.0000 +/- 0.0000 |
+| Random forest | 0.9969 +/- 0.0038 | 0.9974 +/- 0.0032 |
+
+Caveat for the text: this is a plain (non-nested) CV on all genes, a baseline, not the
+final performance estimate. The headline estimate is the nested CV / held-out test.
