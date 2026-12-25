@@ -77,6 +77,30 @@ Two versions are reported:
   training**; the simulated test with no prostate samples showed exactly this.
   Report it as a sensitivity analysis, not as the main result.
 
+
+## Update (recommended route): download the expression files by script, not by cart
+
+The portal's cart download turned out to be capped at about 100 MB, and the portal cohort
+filters let other histologies through (for example lung squamous cell carcinoma inside
+"bronchus and lung"; non-clear-cell kidney tumours). The current GDC sample sheet also uses
+the columns `Tissue Type` and `Tumor Descriptor` instead of `Sample Type`.
+
+So: download only the **Sample Sheet** (.tsv) for each cancer type into its folder (BRCA,
+COAD, KIRC, LUAD), then run
+
+```bash
+python 05a_download_gdc_files.py --gdc-dir /path/to/gdc_downloads --dry-run   # look at the counts
+python 05a_download_gdc_files.py --gdc-dir /path/to/gdc_downloads             # download
+python 05_extract_gdc_panel_genes.py --gdc-dir /path/to/gdc_downloads
+python 06_external_validation.py --input external/external_16genes.csv --units tpm
+```
+
+`05a` asks the public GDC API for each patient's primary site and diagnosis, keeps only the
+intended histology (rules at the top of the script; override with `--rule`), writes a
+`..._FILTERED.tsv` sheet and a `selection_report_<class>.csv`, and downloads one file per
+patient. The tests of this step used a mocked API; the real GDC API was not reachable from
+the development environment, so report any error text.
+
 ## What to write in the paper
 
 * Methods: cohort, how samples were chosen (primary tumour, one per patient), data type
